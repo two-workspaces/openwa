@@ -16,8 +16,8 @@ The API and the dashboard run in the same container, on the same domain. Nothing
 
 **Pick the engine for your plan:** `ENGINE_TYPE` decides how sessions connect.
 
-- `whatsapp-web.js` (default) drives a real headless Chromium, which looks like normal WhatsApp Web traffic. One session brought the service to about 600 MB in our test, so it needs a plan with 1 GB or more, and roughly 400 MB for each extra session.
-- `baileys` speaks the WhatsApp protocol directly with no browser. The whole service stayed near 200 MB with one session, so it fits a 0.5 GB plan, but WhatsApp detects it more easily.
+- `baileys` (default) speaks the WhatsApp protocol directly with no browser. The whole service stayed near 200 MB with one session, so it fits a 0.5 GB plan, but WhatsApp detects it more easily.
+- `whatsapp-web.js` drives a real headless Chromium, which looks like normal WhatsApp Web traffic. One session brought the service to about 600 MB in our test, so it needs a plan with 1 GB or more, and roughly 400 MB for each extra session. **In OpenWA 0.32 it never reaches a QR code**: WhatsApp Web changed its login page and the engine times out ([upstream #2161](https://github.com/rmyndharis/OpenWA/issues/2161)). Use it only once a release fixes that.
 
 **Know the risk:** OpenWA uses reverse-engineered WhatsApp clients, not Meta's official Cloud API. WhatsApp can restrict or ban numbers that use them, more readily from datacenter addresses like Railway's and when messaging people who never wrote to you. Use a number you can afford to lose, message people who expect it, and read the [risk guide](https://github.com/rmyndharis/OpenWA/blob/main/docs/16-risk-management.md) first.
 
@@ -41,7 +41,7 @@ The API and the dashboard run in the same container, on the same domain. Nothing
 ### Implementation Details
 
 - **Tested on Railway:** dashboard and API behind the generated key, requests without a key or with a wrong key refused, a session reaching the QR code on both engines, and sessions and keys surviving a redeploy. Memory was measured under 0.5 GB and 1 GB limits. Linking a real number and sending messages were not tested.
-- **On a 0.5 GB plan** a `whatsapp-web.js` session fails to start with "Engine initialization timed out". The service itself stays up. Set `ENGINE_TYPE=baileys` and start the session again.
+- **On a 0.5 GB plan** a `whatsapp-web.js` session also fails to start with "Engine initialization timed out", so keep `baileys` there.
 - **Changing the engine** later is possible, but a session linked on one engine has to be linked again on the other.
 - **Your data** lives on the volume at `/app/data`: the SQLite database, session credentials and media. Turn on volume backups in the service's **Backups** tab.
 - **PostgreSQL or Redis (optional):** the "built-in" datastore switches under **Infrastructure** in the dashboard need Docker and do nothing on Railway. Add a Railway Postgres or Redis service instead and set `DATABASE_TYPE=postgres` with `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_USERNAME`, `DATABASE_PASSWORD` and `DATABASE_NAME`, or `REDIS_ENABLED=true` with the Redis variables from the docs.
