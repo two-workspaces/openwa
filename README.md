@@ -47,7 +47,7 @@ The API and the dashboard run in the same container, on the same domain. Nothing
 - **PostgreSQL or Redis (optional):** the "built-in" datastore switches under **Infrastructure** in the dashboard need Docker and do nothing on Railway. Add a Railway Postgres or Redis service instead and set `DATABASE_TYPE=postgres` with `DATABASE_HOST`, `DATABASE_PORT`, `DATABASE_USERNAME`, `DATABASE_PASSWORD` and `DATABASE_NAME`, or `REDIS_ENABLED=true` with the Redis variables from the docs.
 - **Keep `API_KEY_PEPPER` as generated.** API keys are stored hashed with it. Changing or removing it locks out every key, the admin key included.
 - **Client IPs:** `TRUSTED_PROXIES` is set to Railway's edge network, so per-key IP allowlists see the real caller.
-- **Image:** upstream's `ghcr.io/rmyndharis/openwa:0.32.1`, pinned and unmodified.
+- **Image:** upstream's `ghcr.io/rmyndharis/openwa:0.33.0`, pinned and unmodified.
 
 ## Why Deploy OpenWA on Railway?
 
