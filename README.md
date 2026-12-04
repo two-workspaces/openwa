@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/openwa?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=openwa)
 
-OpenWA is a free, open-source WhatsApp API gateway. You link a WhatsApp number by scanning a QR code, then send and receive messages over a REST API, webhooks and a WebSocket, and manage it all from a built-in dashboard. This template runs OpenWA 0.35.0 on Railway as one service with a generated admin key and a volume that keeps your sessions across redeploys.
+[OpenWA](https://github.com/rmyndharis/OpenWA) is a free, open-source WhatsApp API gateway. You link a WhatsApp number by scanning a QR code, then send and receive messages over a REST API, webhooks and a WebSocket, and manage it all from a built-in dashboard. This template runs OpenWA 0.35.0 on Railway as one service with a generated admin key and a volume that keeps your sessions across redeploys.
 
 This is a community template, not made or supported by the OpenWA project. OpenWA is not affiliated with WhatsApp or Meta.
 
