@@ -2,7 +2,7 @@
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/new/template/openwa?referralCode=sLjDXb&utm_medium=integration&utm_source=button&utm_campaign=openwa)
 
-[OpenWA](https://github.com/rmyndharis/OpenWA) is a free, open-source WhatsApp API gateway. You link a WhatsApp number by scanning a QR code, then send and receive messages over a REST API, webhooks and a WebSocket, and manage it all from a built-in dashboard. This template runs OpenWA 0.35.0 on Railway as one service with a generated admin key and a volume that keeps your sessions across redeploys.
+[OpenWA](https://github.com/rmyndharis/OpenWA) is a free, open-source WhatsApp API gateway. You link a WhatsApp number by scanning a QR code, then send and receive messages over a REST API, webhooks and a WebSocket, and manage it all from a built-in dashboard. This template runs OpenWA 0.37.0 on Railway as one service with a generated admin key and a volume that keeps your sessions across redeploys.
 
 This is a community template, not made or supported by the OpenWA project. OpenWA is not affiliated with WhatsApp or Meta.
 
@@ -48,7 +48,8 @@ The API and the dashboard run in the same container, on the same domain. Nothing
 - **Keep `API_KEY_PEPPER` as generated.** API keys are stored hashed with it. Changing or removing it locks out every key, the admin key included.
 - **Client IPs:** `TRUSTED_PROXIES` is set to Railway's edge network, so per-key IP allowlists see the real caller.
 - **Updating to 0.35:** a person's id or number that starts with 0 or 10, or has more than 20 digits, is now refused with `400` (group participants, mentions, contact blocks, status recipients and similar). Send full international numbers without a leading 0. Rolling back to 0.33 or earlier after the update deletes the stored `whatsapp-web.js` logins (it crosses a Chrome major), so back up the volume first; Baileys sessions aren't affected.
-- **Image:** upstream's `ghcr.io/rmyndharis/openwa:0.35.0`, pinned and unmodified.
+- **Updating to 0.37:** versions before 0.37 wrote Baileys' Signal session keys to the process log ([GHSA-qq8v-c527-p3fm](https://github.com/rmyndharis/OpenWA/security/advisories/GHSA-qq8v-c527-p3fm)). Treat the service's older deploy logs as secret: don't share or export them, and relink the number if anyone else could read them. Sends to an id with a suffix or in upper case are now filed under the id WhatsApp writes, so older history of such a chat stays under the id as you wrote it. A WebSocket `unsubscribe` with `events` now leaves only those events; send no `events` to leave everything. 0.37 adds a database column, so before a rollback to 0.36 or earlier run `npm run migration:revert:prod` on 0.37 and back up the volume, since the rollback also deletes stored `whatsapp-web.js` logins.
+- **Image:** upstream's `ghcr.io/rmyndharis/openwa:0.37.0`, pinned and unmodified.
 
 ## Why Deploy OpenWA on Railway?
 
